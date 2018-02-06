@@ -8,7 +8,7 @@ It bases on xunit test framework, but it is applicable to any framework LightBDD
 
 In this tutorial I would like to present how to convert regular tests into LightBDD scenarios.
 
-For this purpose I have created a sample [CustomerManagement](CustomerManagement) project for managing customers. It exposes interface 
+For this purpose I have created a sample [CustomerManagement](https://github.com/LightBDD/LightBDD.Tutorials/blob/master/tutorials/CustomerManagement) project for managing customers. It exposes interface 
 ```c#
 public interface ICustomerService
 {
@@ -18,9 +18,9 @@ public interface ICustomerService
 ```
 (see source [here](CustomerManagement/ICustomerService.cs#L5))
 
- that allows to create customers and retrieve them by ID and [CustomerService](CustomerManagement/CustomerService.cs) class implementing it.
+ that allows to create customers and retrieve them by ID and [CustomerService](https://github.com/LightBDD/LightBDD.Tutorials/blob/master/tutorials/CustomerManagement/CustomerService.cs) class implementing it.
 
-The [CustomerManagement.Tests](CustomerManagement.Tests) project contains tests for this class written with xunit test framework that looks as follows: 
+The [CustomerManagement.Tests](https://github.com/LightBDD/LightBDD.Tutorials/blob/master/tutorials/CustomerManagement.Tests) project contains tests for this class written with xunit test framework that looks as follows: 
 ```c#
 public class CustomerServiceTests
 {
@@ -417,7 +417,7 @@ public partial class Customer_management_feature : FeatureFixture
 
 In fact I have made a few more alterations here:
 * I renamed class and scenarios to use snake case and made the name focussing more on description of the feature and behaviors not the class under test,
-* I moved all the step methods and fields to a [Customer_management_feature.Steps.cs](CustomerManagement.Tests/Customer_management_feature.Steps.cs) file in order to make scenarios easy to read.
+* I moved all the step methods and fields to a [Customer_management_feature.Steps.cs](https://github.com/LightBDD/LightBDD.Tutorials/blob/master/tutorials/CustomerManagement.Tests/Customer_management_feature.Steps.cs) file in order to make scenarios easy to read.
 
 ### 4. Run tests
 
@@ -447,7 +447,7 @@ Running desktop CLR tests for framework net46...
 Fi=000,Fa=000,Pe=000 #   > FEATURE: Customer management feature
 Fi=000,Fa=000,Pe=001 #  1> SCENARIO: Retrieving existing customer
 Fi=000,Fa=000,Pe=001 #  1>   STEP 1/5: GIVEN the customer service...
-Fi=000,Fa=000,Pe=001 #  1>   STEP 1/5: GIVEN the customer service (Passed after 13ms)
+Fi=000,Fa=000,Pe=001 #  1>   STEP 1/5: GIVEN the customer service (Passed after 14ms)
 Fi=000,Fa=000,Pe=001 #  1>   STEP 2/5: AND an existing customer with known ID...
 Fi=000,Fa=000,Pe=001 #  1>   STEP 2/5: AND an existing customer with known ID (Passed after <1ms)
 Fi=000,Fa=000,Pe=001 #  1>   STEP 3/5: WHEN I request customer by that customer ID...
@@ -456,7 +456,7 @@ Fi=000,Fa=000,Pe=001 #  1>   STEP 4/5: THEN customer service should return custo
 Fi=000,Fa=000,Pe=001 #  1>   STEP 4/5: THEN customer service should return customer (Passed after <1ms)
 Fi=000,Fa=000,Pe=001 #  1>   STEP 5/5: AND the returned customer should have expected details...
 Fi=000,Fa=000,Pe=001 #  1>   STEP 5/5: AND the returned customer should have expected details (Passed after <1ms)
-Fi=001,Fa=000,Pe=000 #  1>   SCENARIO RESULT: Passed after 56ms
+Fi=001,Fa=000,Pe=000 #  1>   SCENARIO RESULT: Passed after 59ms
 Fi=001,Fa=000,Pe=001 #  2> SCENARIO: Creating new customer
 Fi=001,Fa=000,Pe=001 #  2>   STEP 1/4: GIVEN the customer service...
 Fi=001,Fa=000,Pe=001 #  2>   STEP 1/4: GIVEN the customer service (Passed after <1ms)
@@ -480,13 +480,13 @@ Fi=003,Fa=000,Pe=000 #  3>   SCENARIO RESULT: Passed after <1ms
 Fi=003,Fa=000,Pe=000 #   > FEATURE FINISHED: Customer management feature
   Finished:    CustomerManagement.Tests
 === TEST EXECUTION SUMMARY ===
-   CustomerManagement.Tests  Total: 9, Errors: 0, Failed: 0, Skipped: 0, Time: 0,255s
+   CustomerManagement.Tests  Total: 9, Errors: 0, Failed: 0, Skipped: 0, Time: 0,282s
 
 ```
 This tutorial bases on xunit, however other integrations also offers that functionality - see [LightBDD Test Framework Integrations](https://github.com/LightBDD/LightBDD/wiki/Test-Framework-Integrations) wiki page for more details.
 
 The second difference is that report files are created in directory where tests were executed (for this tutorial it will be in `CustomerManagement.Tests\bin\Debug\net46\Reports` directory).
-The sample FeaturesReport.html looks like that: [FeaturesReport.html](http://htmlpreview.github.io/?https://github.com/LightBDD/LightBDD.Tutorials/wiki/Converting_to_LightBDD/FeaturesReport.html)
+The sample FeaturesReport.html looks like that: [FeaturesReport.html](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/LightBDD/LightBDD.Tutorials/Converting_to_LightBDD/FeaturesReport.html)
 
 ### Summary
 
